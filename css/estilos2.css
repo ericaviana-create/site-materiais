@@ -1,0 +1,253 @@
+/* Variáveis de cores e tipografia - Layout 2 (Menu Vertical Fixo) */
+:root {
+    --cor-primaria: #ad1457;
+    --cor-secundaria: #f48fb1;
+    --cor-fundo: #fdf2f7;
+    --cor-superficie: #ffffff;
+    --cor-texto: #23191e;
+    --cor-borda: #e6b8cc;
+
+    --fonte-principal: Verdana, Geneva, Tahoma, sans-serif;
+    --fonte-titulos: "Trebuchet MS", sans-serif;
+
+    --tamanho-base: 1rem;
+    --tamanho-titulo: 1.3rem;
+    --tamanho-subtitulo: 1.15rem;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    font-size: var(--tamanho-base);
+    line-height: 1.5;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+header,
+main,
+footer {
+    padding: 1rem;
+    width: 100%;
+}
+
+header {
+    background-color: var(--cor-primaria);
+    color: var(--cor-superficie);
+    border-bottom: 3px solid var(--cor-secundaria);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+header h1,
+h2,
+h3,
+h4 {
+    font-family: var(--fonte-titulos);
+}
+
+header h1 {
+    font-size: var(--tamanho-titulo);
+}
+
+section,
+.card-material {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+h2,
+h3,
+h4 {
+    font-size: var(--tamanho-subtitulo);
+    margin-bottom: 0.5rem;
+}
+
+p {
+    margin-bottom: 0.75rem;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.card-material {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-material img {
+    width: 100%;
+    height: auto;
+    max-height: 240px;
+    object-fit: contain;
+    margin-bottom: 0.75rem;
+}
+
+a {
+    color: var(--cor-primaria);
+}
+
+footer {
+    border-top: 1px solid var(--cor-borda);
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* Menu mobile */
+.menu-toggle {
+    display: none;
+}
+
+.btn-menu {
+    cursor: pointer;
+    font-size: 1.4rem;
+    line-height: 1;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--cor-superficie);
+    border-radius: 6px;
+    color: var(--cor-superficie);
+    background-color: transparent;
+}
+
+.btn-fechar {
+    display: none;
+}
+
+.nav-publica {
+    display: none;
+    width: 100%;
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.nav-publica ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-publica a {
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.menu-toggle:checked ~ .nav-publica {
+    display: block;
+}
+
+.menu-toggle:checked ~ .btn-abrir {
+    display: none;
+}
+
+.menu-toggle:checked ~ .btn-fechar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.colecao-materiais,
+section:has(.card-material) {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+section:has(.card-material) > h3 {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
+/* Desktop a partir de 900px: menu vertical sempre visível na lateral */
+@media (min-width: 900px) {
+    body {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        grid-template-rows: auto 1fr auto;
+        min-height: 100vh;
+    }
+
+    header {
+        grid-column: 1;
+        grid-row: 1 / 3;
+        position: sticky;
+        top: 0;
+        align-self: start;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        border-right: 3px solid var(--cor-secundaria);
+        border-bottom: none;
+        min-height: 100vh;
+    }
+
+    .btn-menu,
+    .btn-fechar,
+    .menu-toggle {
+        display: none !important;
+    }
+
+    .nav-publica {
+        display: block;
+        width: 100%;
+        background-color: transparent;
+        border: none;
+        padding: 0;
+        margin-top: 0.75rem;
+    }
+
+    .nav-publica ul {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .nav-publica a {
+        display: block;
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+        color: var(--cor-superficie);
+    }
+
+    .nav-publica a:hover {
+        background-color: var(--cor-secundaria);
+        color: var(--cor-texto);
+    }
+
+    main {
+        grid-column: 2;
+        grid-row: 1;
+        max-width: 1040px;
+    }
+
+    footer {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .colecao-materiais,
+    section:has(.card-material) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

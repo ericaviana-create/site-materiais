@@ -1,4 +1,4 @@
-/* Variáveis de cores e tipografia - Mobile First */
+/* Variáveis de cores e tipografia - Layout 1 (Menu Horizontal) */
 :root {
     --cor-primaria: #d81b60;
     --cor-secundaria: #e07a5f;
@@ -8,6 +8,8 @@
     --cor-borda: #cbd5e1;
 
     --fonte-principal: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --fonte-titulos: Georgia, "Times New Roman", serif;
+
     --tamanho-base: 1rem;
     --tamanho-titulo: 1.35rem;
     --tamanho-subtitulo: 1.15rem;
@@ -46,6 +48,13 @@ header {
     gap: 0.75rem;
 }
 
+header h1,
+h2,
+h3,
+h4 {
+    font-family: var(--fonte-titulos);
+}
+
 header h1 {
     font-size: var(--tamanho-titulo);
 }
@@ -77,10 +86,17 @@ img {
     border-radius: 6px;
 }
 
+.card-material {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
 .card-material img {
     width: 100%;
     height: auto;
-    max-height: 360px;
+    max-height: 260px;
     object-fit: contain;
     margin-bottom: 0.75rem;
 }
@@ -96,7 +112,7 @@ footer {
     font-size: 0.9rem;
 }
 
-/* Menu mobile: esconde menu e botão fechar; mostra botão abrir */
+/* Menu mobile */
 .menu-toggle {
     display: none;
 }
@@ -109,7 +125,7 @@ footer {
     border: 1px solid var(--cor-superficie);
     border-radius: 6px;
     color: var(--cor-superficie);
-    background: transparent;
+    background-color: transparent;
 }
 
 .btn-fechar {
@@ -139,7 +155,6 @@ footer {
     font-weight: 600;
 }
 
-/* Abrir / fechar menu apenas com CSS */
 .menu-toggle:checked ~ .nav-publica {
     display: block;
 }
@@ -154,7 +169,20 @@ footer {
     justify-content: center;
 }
 
-/* Desktop a partir de 768px */
+/* Coleção de materiais: 1 coluna no mobile */
+.colecao-materiais,
+section:has(.card-material) {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+section:has(.card-material) > h3 {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
+/* Desktop a partir de 768px: menu horizontal + várias colunas */
 @media (min-width: 768px) {
     .btn-menu,
     .btn-fechar {
@@ -164,7 +192,7 @@ footer {
     .nav-publica {
         display: block;
         width: auto;
-        background: transparent;
+        background-color: transparent;
         border: none;
         padding: 0;
         margin-top: 0;
@@ -181,5 +209,10 @@ footer {
 
     main {
         max-width: 960px;
+    }
+
+    .colecao-materiais,
+    section:has(.card-material) {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
